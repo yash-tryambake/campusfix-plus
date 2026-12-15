@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFix+ | {{ user['role'] }} Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EEF2F7;
+      --surface: #FFFFFF;
+      --blue: #1558D6;
+      --blue-dark: #1046B0;
+      --blue-soft: #E8F0FE;
+      --navy: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: #E2E8F0;
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 500px;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 84px;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 20px 14px;
+    }
+
+    .brand-lockup h1 {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .brand-lockup p {
+      font-size: 13px;
+      font-weight: 500;
+      color: #2563EB;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    /* Circular Initials Avatar */
+    .avatar-initials {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(21, 88, 214, 0.25);
+      user-select: none;
+    }
+
+    .avatar-lg {
+      width: 64px;
+      height: 64px;
+      font-size: 22px;
+      margin: 0 auto 12px;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      color: var(--navy);
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    /* Slide-down Menu Drawer */
+    .menu-dropdown {
+      display: none;
+      position: absolute;
+      top: 52px;
+      right: 0;
+      width: 280px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+      border: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .menu-dropdown.open {
+      display: block;
+    }
+
+    .menu-user-info {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .menu-user-info strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .menu-user-info span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .menu-item:hover {
+      background: #F1F5F9;
+    }
+
+    .menu-item.danger {
+      color: var(--red);
+    }
+
+    .notif-list {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .notif-heading {
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .notif-item {
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 6px 0;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+
+    .content-pad {
+      padding: 0 18px;
+    }
+
+    /* Flash Banners */
+    .flash-msg {
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .flash-success { background: var(--green-soft); color: var(--green); }
+    .flash-warning { background: var(--amber-soft); color: #92400E; }
+    .flash-info { background: var(--blue-soft); color: var(--blue); }
+    .flash-danger { background: var(--red-soft); color: var(--red); }
+
+    /* Card Containers */
+    .card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .card-center {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .card-title-sm {
+      font-size: 16px;
+      margin-bottom: 11px;
+    }
+
+    /* Student / Staff Form */
+    .pill-select-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill-select {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      outline: none;
+    }
+
+    .pill-select:focus {
+      border-color: var(--blue);
+      background: #FFFFFF;
+    }
+
+    .title-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .title-input:focus {
+      border-color: var(--blue);
+      background: #FFFFFF;
+    }
+
+    .textarea-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .complaint-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 42px 28px 14px;
+      border-radius: 16px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 13.5px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .complaint-textarea:focus {
+      border-color: var(--blue);
+      background: #FFFFFF;
+    }
+
+    .camera-trigger {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      color: #64748B;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    .cat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cat-header span {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .sla-selector-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #E2E8F0;
+      color: #334155;
+      border: none;
+      cursor: pointer;
+    }
+
+    .sla-selector-pill.high { background: var(--red-soft); color: var(--red); }
+    .sla-selector-pill.medium { background: var(--amber-soft); color: var(--amber); }
+    .sla-selector-pill.low { background: var(--blue-soft); color: var(--blue); }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar { display: none; }
+
+    .cat-chip {
+      white-space: nowrap;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-chip.active {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    .btn-primary-pill {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(21, 88, 214, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .btn-primary-pill:hover {
+      background: var(--blue-dark);
+    }
+
+    /* Section Title */
+    .section-heading {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 6px 0 12px;
+      color: var(--navy);
+    }
+
+    /* Student Ticket Cards */
+    .ticket-mini-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 11px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      transition: transform 0.15s ease;
+    }
+
+    .ticket-mini-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .ticket-mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ticket-mini-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .ticket-mini-sub {
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .time-pill {
+      white-space: nowrap;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #E8EEF9;
+      color: #3B4963;
+    }
+
+    .time-pill.overdue {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .status-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .status-dot.green { background: var(--green); }
+    .status-dot.amber { background: var(--amber); }
+    .status-dot.red { background: var(--red); }
+
+    /* Technician & Management Top Stats Card */
+    .stats-strip {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 14px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+    }
+
+    .stats-strip.four-col {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-col {
+      border-right: 1px solid #E2E8F0;
+      padding: 2px 4px;
+    }
+
+    .stat-col:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .num-navy { color: #0F172A; }
+    .num-blue { color: #1558D6; }
+    .num-red { color: #DC2626; }
+    .num-green { color: #15803D; }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    /* Technician Task Cards */
+    .tech-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      border-left: 5px solid #94A3B8;
+    }
+
+    .tech-card.prio-High { border-left-color: var(--red); }
+    .tech-card.prio-Medium { border-left-color: #F59E0B; }
+    .tech-card.prio-Low { border-left-color: #64748B; }
+
+    .tech-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tech-card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .prio-badge {
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: #334155;
+    }
+
+    .prio-badge.High { background: var(--red-soft); color: var(--red); }
+    .prio-badge.Medium { background: var(--amber-soft); color: #B45309; }
+    .prio-badge.Low { background: #E2E8F0; color: #475569; }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #E8EEF9;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .tech-desc {
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .tech-btn-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-pill-sm {
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: 100%;
+    }
+
+    .btn-blue { background: var(--blue); color: #FFFFFF; }
+    .btn-ghost { background: #E8EEF9; color: var(--navy); }
+    .btn-danger-soft { background: var(--red-soft); color: var(--red); }
+
+    /* Management Preventive Alert */
+    .alert-card {
+      background: #F8D7DA;
+      border: 1px solid #F1AEB5;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .alert-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #1E293B;
+      margin-bottom: 4px;
+    }
+
+    .alert-card p {
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    /* Category Breakdown Progress Bars */
+    .cat-bar-row {
+      display: grid;
+      grid-template-columns: 105px 1fr 42px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 11px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #DCE4F2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--blue);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Management Tables */
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .clean-table th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .clean-table td {
+      padding: 9px 4px;
+      border-bottom: 1px solid #F1F5F9;
+      font-weight: 600;
+    }
+
+    .clean-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .clickable-row {
+      cursor: pointer;
+    }
+
+    .clickable-row:hover {
+      background: #F8FAFC;
+    }
+
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    .status-badge-sm {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .st-Escalated { background: var(--red-soft); color: var(--red); }
+    .st-Active, .st-Assigned, .st-In, .st-Submitted, .st-Reopened { background: var(--amber-soft); color: #B45309; }
+    .st-Closed, .st-Resolved { background: var(--green-soft); color: var(--green); }
+    .st-Pending { background: var(--blue-soft); color: var(--blue); }
+
+    .profile-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .profile-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 4px 0 14px;
+    }
+
+    .profile-email-box {
+      font-size: 13px;
+      background: #F8FAFC;
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .stack-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 500px;
+      height: 68px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 40;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      color: var(--navy);
+    }
+
+    .nav-tab.active .nav-icon-pill {
+      background: var(--blue);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  {% set name_parts = user['name'].strip().split() %}
+  {% set initials = (name_parts[0][0] ~ (name_parts[-1][0] if name_parts|length > 1 else ''))|upper %}
+  {% set notif_ns = namespace(unread=0) %}
+  {% for n in notifications %}
+    {% if n['is_read'] == 0 %}
+      {% set notif_ns.unread = notif_ns.unread + 1 %}
+    {% endif %}
+  {% endfor %}
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <h1>CampusFix+</h1>
+        <p>
+          {% if user['role'] in ('Student', 'Teacher/Staff') %}
+            Smart Maintenance Portal
+          {% elif user['role'] == 'Technician' %}
+            Technician Task Board
+          {% else %}
+            Management Analytics
+          {% endif %}
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <!-- Circular Initials Avatar -->
+        <div class="avatar-initials" title="{{ user['name'] }}">{{ initials }}</div>
+
+        <button type="button" class="menu-btn" onclick="toggleHeaderMenu()" aria-label="Menu">
+          {% if notif_ns.unread > 0 %}
+            <span class="notif-dot"></span>
+          {% endif %}
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <!-- Dropdown Drawer -->
+        <div id="headerMenu" class="menu-dropdown">
+          <div class="menu-user-info">
+            <strong>{{ user['name'] }}</strong>
+            <span>{{ user['role'] }} • {{ user['department'] }}</span>
+          </div>
+
+          <a href="{{ url_for('trigger_demo_escalation') }}" class="menu-item">
+            <span>⏱ Simulate SLA Jump (+5h)</span>
+          </a>
+          <a href="{{ url_for('export_report') }}" class="menu-item">
+            <span>📥 Export CSV Report</span>
+          </a>
+          {% if notif_ns.unread > 0 %}
+            <a href="{{ url_for('mark_notifications_read') }}" class="menu-item">
+              <span>✓ Mark Notifications Read ({{ notif_ns.unread }})</span>
+            </a>
+          {% endif %}
+          <a href="{{ url_for('logout') }}" class="menu-item danger">
+            <span>Sign Out</span>
+          </a>
+
+          {% if notifications %}
+            <div class="notif-list">
+              <div class="notif-heading">RECENT ALERTS</div>
+              {% for n in notifications[:4] %}
+                <div class="notif-item">{{ n['message'] }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </header>
+
+    <div class="content-pad">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash-msg flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 1: STUDENT & TEACHER/STAFF PORTAL                                -->
+      <!-- ===================================================================== -->
+      {% if user['role'] in ('Student', 'Teacher/Staff') %}
+        <!-- TAB 1: HOME -->
+        <div id="tab-home" class="tab-pane active">
+          <div class="card">
+            <h2 class="card-title">Report a Campus Issue</h2>
+            <form method="POST" action="{{ url_for('create_complaint') }}" enctype="multipart/form-data">
+              <!-- Building, Room, Equipment Pill Dropdowns -->
+              <div class="pill-select-row">
+                <select id="buildingFilter" class="pill-select" onchange="filterRooms()">
+                  <option value="">Building</option>
+                  {% set seen_buildings = [] %}
+                  {% for loc in locations %}
+                    {% if loc['building'] not in seen_buildings %}
+                      {% set _ = seen_buildings.append(loc['building']) %}
+                      <option value="{{ loc['building'] }}">{{ loc['building'] }}</option>
+                    {% endif %}
+                  {% endfor %}
+                </select>
+
+                <select name="location_id" id="roomSelect" class="pill-select" required onchange="filterEquipment()">
+                  <option value="">Room</option>
+                  {% for loc in locations %}
+                    <option value="{{ loc['location_id'] }}" data-building="{{ loc['building'] }}">
+                      {{ loc['room_number'] }}
+                    </option>
+                  {% endfor %}
+                </select>
+
+                <select name="equipment_id" id="equipmentSelect" class="pill-select">
+                  <option value="">Equipment</option>
+                  {% for eq in equipment_list %}
+                    <option value="{{ eq['equipment_id'] }}" data-location="{{ eq['location_id'] }}">
+                      {{ eq['equipment_type'] }} ({{ eq['equipment_code'] }})
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <input
+                type="text"
+                name="title"
+                class="title-input"
+                placeholder="Short issue summary (e.g., Projector no HDMI signal)"
+                required
+              />
+
+              <div class="textarea-wrap">
+                <textarea
+                  name="description"
+                  class="complaint-textarea"
+                  placeholder="Write your complaint here..."
+                  required
+                ></textarea>
+                <label class="camera-trigger" title="Attach evidence photo">
+                  <span id="evidenceFileName"></span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                  </svg>
+                  <input type="file" name="evidence" accept="image/*" class="hidden-input" onchange="showFileName(this, 'evidenceFileName')" />
+                </label>
+              </div>
+
+              <!-- Category Chips + SLA Priority Pill -->
+              <div class="cat-header">
+                <span>Category</span>
+                <button type="button" id="slaPillBtn" class="sla-selector-pill high" onclick="cyclePriority()">
+                  SLA: 4h High
+                </button>
+              </div>
+
+              <input type="hidden" name="category_id" id="categoryIdInput" value="{{ categories[0]['category_id'] if categories else 1 }}" />
+              <input type="hidden" name="priority" id="priorityInput" value="High" />
+
+              <div class="chip-row">
+                {% for cat in categories %}
+                  <button
+                    type="button"
+                    class="cat-chip {% if loop.first %}active{% endif %}"
+                    data-cat-id="{{ cat['category_id'] }}"
+                    onclick="selectCategory(this)"
+                  >
+                    {{ cat['name'] }}
+                  </button>
+                {% endfor %}
+              </div>
+
+              <button type="submit" class="btn-primary-pill">SUBMIT COMPLAINT</button>
+            </form>
+          </div>
+
+          <h3 class="section-heading">My Active Tickets</h3>
+          {% set stu_ns = namespace(has_active=false) %}
+          {% for c in complaints %}
+            {% if c['status'] != 'Closed' %}
+              {% set stu_ns.has_active = true %}
+              <a href="{{ url_for('ticket_detail', complaint_id=c['complaint_id']) }}" class="ticket-mini-card">
+                <div class="ticket-mini-top">
+                  <span class="ticket-mini-title">
+                    #{{ c['ticket_code'] }} • {{ c['room_number'] }} - {{ c['equipment_type'] or c['title'] }}
+                  </span>
+                  <span class="time-pill sla-countdown" data-deadline="{{ c['sla_deadline'] }}" data-status="{{ c['status'] }}">
+                    Active
+                  </span>
+                </div>
+                <div class="status-line">
+                  <span class="status-dot {% if c['status'] == 'Pending Verification' %}green{% elif c['status'] == 'Escalated' %}red{% endif %}"></span>
+                  <span>
+                    {% if c['status'] == 'Assigned' %}Technician Assigned ({{ c['technician_name'] or 'Pending' }})
+                    {% else %}{{ c['status'] }}{% endif %}
+                  </span>
+                </div>
+              </a>
+            {% endif %}
+          {% endfor %}
+
+          {% if not stu_ns.has_active %}
+            <div class="card card-center">
+              No active complaints right now. Submit an issue above whenever needed!
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- TAB 2: ALL MY TICKETS -->
+        <div id="tab-tickets" class="tab-pane">
+          <h3 class="section-heading">All Submitted Tickets ({{ complaints|length }})</h3>
+          {% for c in complaints %}
+            <a href="{{ url_for('ticket_detail', complaint_id=c['complaint_id']) }}" class="ticket-mini-card">
+              <div class="ticket-mini-top">
+                <span class="ticket-mini-title">
+                  #{{ c['ticket_code'] }} • {{ c['building'] }} {{ c['room_number'] }}
+                </span>
+                <span class="time-pill sla-countdown" data-deadline="{{ c['sla_deadline'] }}" data-status="{{ c['status'] }}">
+                  {{ c['status'] }}
+                </span>
+              </div>
+              <div class="ticket-mini-sub">{{ c['title'] }}</div>
+              <div class="status-line">
+                <span class="status-dot {% if c['status'] in ('Closed', 'Pending Verification') %}green{% elif c['status'] == 'Escalated' %}red{% endif %}"></span>
+                <span>{{ c['status'] }} • {{ c['category_name'] }}</span>
+              </div>
+            </a>
+          {% else %}
+            <div class="card card-center">No tickets submitted yet.</div>
+          {% endfor %}
+        </div>
+
+        <!-- TAB 3: PROFILE -->
+        <div id="tab-profile" class="tab-pane">
+          <div class="card card-center">
+            <div class="avatar-initials avatar-lg">{{ initials }}</div>
+            <h2 class="profile-name">{{ user['name'] }}</h2>
+            <p class="profile-sub">{{ user['role'] }} • {{ user['department'] }}</p>
+            <div class="profile-email-box">{{ user['email'] }}</div>
+            <a href="{{ url_for('logout') }}" class="btn-primary-pill">SIGN OUT</a>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+          <button type="button" class="nav-tab active" onclick="switchTab('tab-home', this)">
+            <span class="nav-icon-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            </span>
+            Home
+          </button>
+          <button type="button" class="nav-tab" onclick="switchTab('tab-tickets', this)">
+            <span class="nav-icon-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+            </span>
+            Tickets
+          </button>
+          <button type="button" class="nav-tab" onclick="switchTab('tab-profile', this)">
+            <span class="nav-icon-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </span>
+            Profile
+          </button>
+        </nav>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 2: TECHNICIAN TASK BOARD                                         -->
+      <!-- ===================================================================== -->
+      {% elif user['role'] == 'Technician' %}
+        {% set tech_ns = namespace(active=0, urgent=0, resolved=0) %}
+        {% for c in complaints %}
+          {% if c['status'] in ('Closed', 'Pending Verification') %}
+            {% set tech_ns.resolved = tech_ns.resolved + 1 %}
+          {% else %}
+            {% set tech_ns.active = tech_ns.active + 1 %}
+            {% if c['priority'] == 'High' %}
+              {% set tech_ns.urgent = tech_ns.urgent + 1 %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+
+        <div id="tab-board" class="tab-pane active">
+          <!-- 3-Column Summary Strip -->
+          <div class="stats-strip">
+            <div class="stat-col">
+              <div class="stat-num"><span class="status-dot"></span> {{ tech_ns.active }}</div>
+              <div class="stat-label">Active Tasks</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-num"><span class="status-dot red"></span> {{ tech_ns.urgent }}</div>
+              <div class="stat-label">Urgent SLA</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-num"><span class="status-dot green"></span> {{ tech_ns.resolved }}</div>
+              <div class="stat-label">Resolved Today</div>
+            </div>
+          </div>
+
+          <!-- Filter Chips -->
+          <div class="chip-row">
+            <button type="button" class="cat-chip active" onclick="filterTechCards('all', this)">All ({{ tech_ns.active }})</button>
+            <button type="button" class="cat-chip" onclick="filterTechCards('High', this)">High Priority</button>
+            <button type="button" class="cat-chip" onclick="filterTechCards('In Progress', this)">In Progress</button>
+            <button type="button" class="cat-chip" onclick="filterTechCards('Medium', this)">Medium</button>
+          </div>
+
+          <!-- Assigned Repair Cards -->
+          {% for c in complaints %}
+            {% if c['status'] not in ('Closed', 'Pending Verification') %}
+              <div class="tech-card prio-{{ c['priority'] }}" data-priority="{{ c['priority'] }}" data-status="{{ c['status'] }}">
+                <div class="tech-card-top">
+                  <div class="tech-card-title">
+                    #{{ c['ticket_code'] }} • {{ c['building'] }} {{ c['room_number'] }} - {{ c['equipment_type'] or c['title'] }}
+                  </div>
+                  <span class="prio-badge {{ c['priority'] }} sla-countdown" data-prefix="{{ c['priority']|upper }} • " data-deadline="{{ c['sla_deadline'] }}" data-status="{{ c['status'] }}">
+                    {{ c['priority']|upper }}
+                  </span>
+                </div>
+
+                <span class="tag-pill">{{ c['category_name'] }}</span>
+
+                <div class="tech-desc">
+                  Reported by {{ c['reporter_name'] }} • {{ c['title'] }}
+                </div>
+
+                {% if c['status'] in ('Assigned', 'Reopened') %}
+                  <div class="tech-btn-row">
+                    <form method="POST" action="{{ url_for('update_ticket', complaint_id=c['complaint_id']) }}">
+                      <input type="hidden" name="new_status" value="In Progress" />
+                      <input type="hidden" name="remarks" value="Technician started on-site inspection and repair." />
+                      <button type="submit" class="btn-pill-sm btn-blue">Start Work</button>
+                    </form>
+                    <a href="{{ url_for('ticket_detail', complaint_id=c['complaint_id']) }}" class="btn-pill-sm btn-ghost">Details</a>
+                  </div>
+                {% else %}
+                  <div class="tech-btn-row">
+                    <form method="POST" action="{{ url_for('update_ticket', complaint_id=c['complaint_id']) }}">
+                      <input type="hidden" name="new_status" value="Resolved" />
+                      <input type="hidden" name="remarks" value="Repair completed; sent to reporter for verification." />
+                      <button type="submit" class="btn-pill-sm btn-blue">Mark Resolved</button>
+                    </form>
+                    <a href="{{ url_for('ticket_detail', complaint_id=c['complaint_id']) }}" class="btn-pill-sm btn-ghost">Details</a>
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+
+          {% if tech_ns.active == 0 %}
+            <div class="card card-center">
+              All assigned tasks are cleared! Great job.
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- TAB 2: RESOLVED HISTORY -->
+        <div id="tab-history" class="tab-pane">
+          <h3 class="section-heading">Completed &amp; Pending Verification ({{ tech_ns.resolved }})</h3>
+          {% for c in complaints %}
+            {% if c['status'] in ('Closed', 'Pending Verification') %}
+              <a href="{{ url_for('ticket_detail', complaint_id=c['complaint_id']) }}" class="ticket-mini-card">
+                <div class="ticket-mini-top">
+                  <span class="ticket-mini-title">#{{ c['ticket_code'] }} • {{ c['room_number'] }} - {{ c['equipment_type'] or c['title'] }}</span>
+                  <span class="time-pill">{{ c['status'] }}</span>
+                </div>
+                <div class="status-line">
+                  <span class="status-dot green"></span>
+                  <span>Reported by {{ c['reporter_name'] }}</span>
+                </div>
+              </a>
+            {% endif %}
+          {% endfor %}
+          {% if tech_ns.resolved == 0 %}
+            <div class="card card-center">No completed tickets yet.</div>
+          {% endif %}
+        </div>
+
+        <!-- TAB 3: PROFILE -->
+        <div id="tab-tech-profile" class="tab-pane">
+          <div class="card card-center">
+            <div class="avatar-initials avatar-lg">{{ initials }}</div>
+            <h2 class="profile-name">{{ user['name'] }}</h2>
+            <p class="profile-sub">Maintenance Technician • {{ user['department'] }}</p>
+            <a href="{{ url_for('logout') }}" class="btn-primary-pill">SIGN OUT</a>
+          </div>
+        </div>
+
+        <nav class="bottom-nav">
+          <button type="button" class="nav-tab active" onclick="switchTab('tab-board', this)">
+            <span class="nav-icon-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="3" width="16" height="18" rx="2"/><polyline points="9 11 11 13 15 9"/></svg>
+            </span>
+            Task Board
+          </button>
+          <button type="button" class="nav-tab" onclick="switchTab('tab-history', this)">
+            <span class="nav-icon-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            </span>
+            History
+          </button>
+          <button type="button" class="nav-tab" onclick="switchTab('tab-tech-profile', this)">
+            <span class="nav-icon-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </span>
+            Profile
+          </button>
+        </nav>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 3: ADMIN / IN-CHARGE / HOD MANAGEMENT ANALYTICS                  -->
+      <!-- ===================================================================== -->
+      {% else %}
+        <div id="tab-analytics" class="tab-pane active">
+          <!-- 4-Column Top Metrics -->
+          <div class="stats-strip four-col">
+            <div class="stat-col">
+              <div class="stat-num num-navy">{{ stats['total'] or 0 }}</div>
+              <div class="stat-label">Total Tickets</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-num num-blue">{{ stats['active'] or 0 }}</div>
+              <div class="stat-label">Active</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-num num-red">{{ stats['escalated'] or 0 }}</div>
+              <div class="stat-label">Escalated</div>
+            </div>
+            <div class="stat-col">
+              <div class="stat-num num-green">{{ stats['closed'] or 0 }}</div>
+              <div class="stat-label">Closed</div>
+            </div>
+          </div>
+
+          <!-- Preventive Maintenance Alert -->
+          {% if repeat_equipment %}
+            {% for eq in repeat_equipment[:2] %}
+              <div class="alert-card">
+                <div class="alert-card-head">
+                  <span class="num-red">▲</span> Preventive Maintenance Alert
+                </div>
+                <p>
+                  {{ eq['building'] }} {{ eq['room_number'] }} {{ eq['equipment_type'] }} ({{ eq['equipment_code'] }}) failed {{ eq['fault_count'] }}x — Urgent Inspection required!
+                </p>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <!-- Category Breakdown -->
+          <div class="card">
+            <h3 class="card-title card-title-sm">Category Breakdown</h3>
+            {% set total_c = stats['total'] if stats['total'] and stats['total'] > 0 else 1 %}
+            {% for cs in category_stats %}
+              {% if cs['count'] > 0 or loop.index <= 4 %}
+                {% set pct = ((cs['count'] / total_c) * 100) | round | int %}
+                <div class="cat-bar-row">
+                  <span>{{ cs['name'] }}</span>
+                  <div class="progress-track">
+                    <div class="progress-fill" data-width="{{ pct }}"></div>
+                  </div>
+                  <span class="text-right">{{ pct }}%</span>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <!-- Technician Workload Table -->
+          <div class="card">
+            <h3 class="card-title card-title-sm">Technician Workload</h3>
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Tech</th>
+                  <th class="text-center">• Active</th>
+                  <th class="text-right">• SLA Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for t in technicians %}
+                  {% set t_parts = t['name'].strip().split() %}
+                  {% set t_init = (t_parts[0][0] ~ (t_parts[-1][0] if t_parts|length > 1 else ''))|upper %}
+                  <tr>
+                    <td>{{ t_init }} ({{ t['specialty'][:4] }}) — {{ t['name'] }}</td>
+                    <td class="text-center">{{ t['active_workload'] }}</td>
+                    <td class="text-right">{{ 100 - (t['active_workload'] * 2) if t['active_workload'] < 10 else 80 }}%</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- All-Campus Complaints Compact Table -->
+          <div class="card">
+            <h3 class="card-title card-title-sm">All-Campus Complaints</h3>
+            <table class="clean-table">
+              <tbody>
+                {% for c in complaints[:6] %}
+                  <tr class="clickable-row" data-href="{{ url_for('ticket_detail', complaint_id=c['complaint_id']) }}" onclick="openTicketRow(this)">
+                    <td><strong>#{{ c['ticket_code'] }}</strong> &nbsp; {{ c['building'] }} {{ c['room_number'] }}</td>
+                    <td class="text-center">
+                      <span class="status-badge-sm st-{{ c['status'].split()[0] }}">
+                        {{ 'Active' if c['status'] in ('Assigned', 'In Progress', 'Submitted') else c['status'] }}
+                      </span>
+                    </td>
+                    <td class="text-right sla-countdown" data-deadline="{{ c['sla_deadline'] }}" data-status="{{ c['status'] }}">
+                      {{ 'Done' if c['status'] == 'Closed' else 'Active' }}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: FULL ALL-CAMPUS TICKETS -->
+        <div id="tab-all-tickets" class="tab-pane">
+          <h3 class="section-heading">All-Campus Complaints ({{ complaints|length }})</h3>
+          {% for c in complaints %}
+            <a href="{{ url_for('ticket_detail', complaint_id=c['complaint_id']) }}" class="ticket-mini-card">
+              <div class="ticket-mini-top">
+                <span class="ticket-mini-title">#{{ c['ticket_code'] }} • {{ c['building'] }} {{ c['room_number'] }} - {{ c['title'] }}</span>
+                <span class="status-badge-sm st-{{ c['status'].split()[0] }}">{{ c['status'] }}</span>
+              </div>
+              <div class="status-line">
+                <span>{{ c['category_name'] }} • Tech: {{ c['technician_name'] or 'Unassigned' }} • Level {{ c['escalation_level'] }}</span>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+
+        <!-- TAB 3: SETTINGS & DEMO TOOLS -->
+        <div id="tab-settings" class="tab-pane">
+          <div class="card">
+            <h3 class="card-title">Management Controls</h3>
+            <p class="profile-sub">
+              Logged in as <strong>{{ user['name'] }}</strong> ({{ user['role'] }}).
+            </p>
+            <div class="stack-grid">
+              <a href="{{ url_for('trigger_demo_escalation') }}" class="btn-pill-sm btn-blue">
+                ⏱ Trigger +5h SLA Escalation Check
+              </a>
+              <a href="{{ url_for('export_report') }}" class="btn-pill-sm btn-ghost">
+                📥 Download CampusFix+ CSV Report
+              </a>
+              <a href="{{ url_for('logout') }}" class="btn-pill-sm btn-danger-soft">
+                Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottom-nav">
+          <button type="button" class="nav-tab active" onclick="switchTab('tab-analytics', this)">
+            <span class="nav-icon-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </span>
+            Analytics
+          </button>
+          <button type="button" class="nav-tab" onclick="switchTab('tab-all-tickets', this)">
+            <span class="nav-icon-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><polyline points="9 11 11 13 15 9"/></svg>
+            </span>
+            Tickets
+          </button>
+          <button type="button" class="nav-tab" onclick="switchTab('tab-settings', this)">
+            <span class="nav-icon-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span>
+            Settings
+          </button>
+        </nav>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    function toggleHeaderMenu() {
+      document.getElementById('headerMenu').classList.toggle('open');
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function selectCategory(btn) {
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('categoryIdInput').value = btn.dataset.catId;
+    }
+
+    function openTicketRow(row) {
+      if (row.dataset.href) {
+        window.location.href = row.dataset.href;
+      }
+    }
+
+    const priorities = [
+      { label: 'SLA: 4h High', val: 'High', cls: 'high' },
+      { label: 'SLA: 24h Medium', val: 'Medium', cls: 'medium' },
+      { label: 'SLA: 72h Low', val: 'Low', cls: 'low' }
+    ];
+    let pIdx = 0;
+
+    function cyclePriority() {
+      pIdx = (pIdx + 1) % priorities.length;
+      const p = priorities[pIdx];
+      const btn = document.getElementById('slaPillBtn');
+      btn.textContent = p.label;
+      btn.className = 'sla-selector-pill ' + p.cls;
+      document.getElementById('priorityInput').value = p.val;
+    }
+
+    function filterRooms() {
+      const b = document.getElementById('buildingFilter').value;
+      const roomSel = document.getElementById('roomSelect');
+      Array.from(roomSel.options).forEach(opt => {
+        if (!opt.value) return;
+        opt.hidden = b && opt.dataset.building !== b;
+      });
+      roomSel.value = '';
+      filterEquipment();
+    }
+
+    function filterEquipment() {
+      const locId = document.getElementById('roomSelect').value;
+      const eqSel = document.getElementById('equipmentSelect');
+      Array.from(eqSel.options).forEach(opt => {
+        if (!opt.value) return;
+        opt.hidden = locId && opt.dataset.location !== locId;
+      });
+      eqSel.value = '';
+    }
+
+    function showFileName(input, targetId) {
+      const el = document.getElementById(targetId);
+      if (input.files && input.files[0]) {
+        el.textContent = input.files[0].name.slice(0, 14) + '...';
+      }
+    }
+
+    function filterTechCards(filter, btn) {
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tech-card').forEach(card => {
+        if (filter === 'all') {
+          card.style.display = 'block';
+        } else if (filter === 'In Progress') {
+          card.style.display = card.dataset.status === 'In Progress' ? 'block' : 'none';
+        } else {
+          card.style.display = card.dataset.priority === filter ? 'block' : 'none';
+        }
+      });
+    }
+
+    // Apply progress bar widths from data-width
+    document.querySelectorAll('.progress-fill').forEach(bar => {
+      bar.style.width = (bar.dataset.width || 0) + '%';
+    });
+
+    // Live SLA Countdown Formatter
+    document.querySelectorAll('.sla-countdown').forEach(el => {
+      const status = el.dataset.status;
+      const prefix = el.dataset.prefix || '';
+      if (status === 'Closed') {
+        el.textContent = prefix + 'Done';
+        el.style.color = '#15803D';
+        return;
+      }
+      const raw = el.dataset.deadline;
+      if (!raw) return;
+      const deadline = new Date(raw.replace(' ', 'T'));
+      const diffMs = deadline - new Date();
+      if (diffMs <= 0) {
+        el.textContent = prefix + 'Overdue';
+        el.classList.add('overdue');
+        el.style.color = '#DC2626';
+      } else {
+        const hrs = Math.floor(diffMs / 3600000);
+        const mins = Math.floor((diffMs % 3600000) / 60000);
+        el.textContent = prefix + (hrs > 0 ? `${hrs}h ${mins}m left` : `${mins}m left`);
+      }
+    });
+  </script>
+</body>
+</html>

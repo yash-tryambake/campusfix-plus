@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFix+ | Campus Maintenance Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F5F9;
+      --card: #FFFFFF;
+      --navy: #1A236E;
+      --amber: #E5A91A;
+      --blue: #1558D6;
+      --blue-hover: #1046B0;
+      --border: #9AA3B2;
+      --text: #1E293B;
+      --muted: #64748B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .login-wrapper {
+      width: 100%;
+      max-width: 410px;
+      text-align: center;
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 30px;
+      line-height: 1.2;
+    }
+
+    .brand-title .navy {
+      color: var(--navy);
+    }
+
+    .brand-title .amber {
+      color: var(--amber);
+    }
+
+    .flash-box {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .flash-msg {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .flash-danger {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+    }
+
+    .flash-success, .flash-info {
+      background: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #BFDBFE;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .input-icon-left {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6B7280;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .input-field {
+      width: 100%;
+      height: 54px;
+      padding: 0 46px 0 46px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #F8FAFC;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .input-field::placeholder {
+      color: #6B7280;
+    }
+
+    .input-field:focus {
+      background: #FFFFFF;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(21, 88, 214, 0.12);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #6B7280;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+    }
+
+    .btn-signin {
+      width: 100%;
+      height: 54px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(21, 88, 214, 0.28);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-signin:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .bottom-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding: 0 6px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .drawer-card {
+      display: none;
+      margin-top: 20px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: left;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid #E2E8F0;
+    }
+
+    .drawer-card.open {
+      display: block;
+    }
+
+    .drawer-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .demo-user-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .demo-user-btn:hover {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+    }
+
+    .demo-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .demo-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .role-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #DBEAFE;
+      color: #1D4ED8;
+    }
+
+    .forgot-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrapper">
+    <!-- Vishwakarma Institutes Logo -->
+    <div class="logo-wrap">
+      <svg width="150" height="118" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vishwakarma Institutes Logo">
+        <!-- Main Blue V Ribbon -->
+        <path d="M48 12L94 114L103 94L70 22L48 12Z" fill="#009FE3" />
+        <path d="M96 114L126 56L114 54L91 102L96 114Z" fill="#0088CC" />
+        <!-- Right i Stem & Red Dot -->
+        <path d="M119 67L105 104L113 106L127 69L119 67Z" fill="#009FE3" />
+        <circle cx="127" cy="57" r="4.5" fill="#E11D48" />
+        <!-- Institute Text -->
+        <text x="90" y="101" text-anchor="end" fill="#0088CC" font-size="7.5" font-weight="800" letter-spacing="0.4">VISHWAKARMA</text>
+        <text x="90" y="110" text-anchor="end" fill="#0088CC" font-size="7.5" font-weight="800" letter-spacing="0.4">INSTITUTES</text>
+        <text x="108" y="123" text-anchor="start" fill="#0088CC" font-size="13" font-weight="800">VI</text>
+      </svg>
+    </div>
+
+    <!-- Replaced "Student Sign-In" with "Campus Maintenance" -->
+    <h1 class="brand-title">
+      <span class="navy">Campus</span> <span class="amber">Maintenance</span>
+    </h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-box">
+          {% for category, message in messages %}
+            <div class="flash-msg flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <div class="input-group">
+        <span class="input-icon-left">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+        </span>
+        <input
+          type="text"
+          name="email"
+          class="input-field"
+          placeholder="Username"
+          required
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="input-group">
+        <span class="input-icon-left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+          </svg>
+        </span>
+        <input
+          type="password"
+          id="passwordInput"
+          name="password"
+          class="input-field"
+          placeholder="Password"
+          required
+          autocomplete="current-password"
+        />
+        <button type="button" class="toggle-pass" onclick="togglePassword()" aria-label="Show or hide password">
+          <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+
+      <button type="submit" class="btn-signin">SIGN IN</button>
+
+      <div style="margin-top: 16px;">
+        <a href="{{ url_for('register') }}" class="link-btn" style="font-size: 14px;">
+          New student or faculty? Create an account →
+        </a>
+      </div>
+    </form>
+
+
+    <div class="bottom-links">
+      <button type="button" class="link-btn" onclick="toggleDrawer('helpDrawer')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Help
+      </button>
+
+      <button type="button" class="link-btn" onclick="toggleDrawer('forgotDrawer')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="5" y="11" width="14" height="10" rx="2"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        </svg>
+        Forgot Password?
+      </button>
+    </div>
+
+    <!-- 1-Click Demo Role Switcher (Opens when clicking Help) -->
+    <div id="helpDrawer" class="drawer-card">
+      <div class="drawer-title">
+        <span>Quick Role Access (CampusFix+ Demo)</span>
+        <span style="font-size:11px; color:#64748B;">Tap any role</span>
+      </div>
+      <div class="demo-grid">
+        {% for u in demo_users %}
+          <a href="{{ url_for('quick_login', user_id=u['user_id']) }}" class="demo-user-btn">
+            <div>
+              <div class="demo-name">{{ u['name'] }}</div>
+              <div class="demo-sub">{{ u['email'] }} • {{ u['department'] }}</div>
+            </div>
+            <span class="role-pill">{{ u['role'] }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Password Hint Drawer -->
+    <div id="forgotDrawer" class="drawer-card">
+      <div class="drawer-title">
+        <span>Credential Assistance</span>
+      </div>
+      <p class="forgot-note">
+        Enter your registered college email ID in the Username box, or tap <strong>Help</strong> on the left for instant 1-click sign-in across Student, Technician, Department Head, and Admin roles.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('passwordInput');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function toggleDrawer(id) {
+      const target = document.getElementById(id);
+      const otherId = id === 'helpDrawer' ? 'forgotDrawer' : 'helpDrawer';
+      document.getElementById(otherId).classList.remove('open');
+      target.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

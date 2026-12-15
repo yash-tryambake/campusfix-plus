@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket #{{ ticket['ticket_code'] }} | CampusFix+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EEF2F7;
+      --surface: #FFFFFF;
+      --blue: #1558D6;
+      --blue-dark: #1046B0;
+      --navy: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: #E2E8F0;
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 500px;
+      min-height: 100vh;
+      background: var(--bg);
+      padding: 18px 18px 36px;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Header */
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+      padding-top: 2px;
+    }
+
+    .header-left h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+    }
+
+    .header-left p {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--green-soft);
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .status-pill.Escalated { background: var(--red-soft); color: var(--red); }
+    .status-pill.Assigned, .status-pill.In, .status-pill.Submitted, .status-pill.Reopened {
+      background: var(--amber-soft);
+      color: #B45309;
+    }
+
+    .status-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .flash-msg {
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      background: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cat-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #E8EEF9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dup-pill {
+      background: var(--amber-soft);
+      color: #92400E;
+    }
+
+    .reporter-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .desc-text {
+      font-size: 13.5px;
+      color: #1E293B;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    /* Before / After Photo Cards */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .photo-tile {
+      position: relative;
+      height: 92px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #E2E8F0;
+      border: 1px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748B;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 5px 8px;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.85));
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Audit Timeline Stepper */
+    .section-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .section-title-tight {
+      margin-bottom: 6px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 6px;
+      bottom: 10px;
+      width: 2.5px;
+      background: var(--blue);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-check {
+      position: absolute;
+      left: -30px;
+      top: 1px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-main {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .timeline-main span {
+      font-weight: 500;
+      color: #64748B;
+      font-size: 12px;
+    }
+
+    .timeline-remark {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .escalation-banner {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--red-soft);
+      color: #991B1B;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Action Boxes */
+    .form-select, .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .upload-dashed {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px dashed #94A3B8;
+      border-radius: 14px;
+      background: #F8FAFC;
+      cursor: pointer;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    .btn-pill {
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-pill:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+    }
+
+    /* 5-Star Rating */
+    .star-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 28px;
+      color: #EAB308;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .star-btn.inactive {
+      color: #CBD5E1;
+    }
+
+    .rating-display {
+      color: #EAB308;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .feedback-text {
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .verify-btn-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-reopen {
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      border: 1.5px solid #FCA5A5;
+      background: #FFFFFF;
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <div class="detail-header">
+      <div class="header-left">
+        <a href="{{ url_for('dashboard') }}" class="back-btn" aria-label="Back to Dashboard">←</a>
+        <div>
+          <h1>Ticket #{{ ticket['ticket_code'] }}</h1>
+          <p>{{ ticket['building'] }} {{ ticket['room_number'] }} • {{ ticket['equipment_type'] or ticket['title'] }}</p>
+        </div>
+      </div>
+
+      <span class="status-pill {{ ticket['status'].split()[0] }}">
+        <span class="dot"></span>
+        {{ 'Resolved' if ticket['status'] == 'Pending Verification' else ticket['status'] }}
+      </span>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash-msg">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Issue & Evidence Card -->
+    <div class="card">
+      <div class="badge-row">
+        <span class="cat-pill">{{ ticket['category_name'] }}</span>
+        <span class="cat-pill">{{ ticket['priority'] }} Priority</span>
+        {% if ticket['duplicate_count'] > 1 %}
+          <span class="cat-pill dup-pill">{{ ticket['duplicate_count'] }} Reports Merged</span>
+        {% endif %}
+      </div>
+
+      <div class="reporter-link">Reported by {{ ticket['reporter_name'] }}</div>
+      <div class="desc-text">
+        <strong>{{ ticket['title'] }}:</strong> {{ ticket['description'] }}
+      </div>
+
+      <!-- Find latest proof photo from history if uploaded -->
+      {% set ns = namespace(latest_proof=None) %}
+      {% for h in history %}
+        {% if h['proof_path'] %}
+          {% set ns.latest_proof = h['proof_path'] %}
+        {% endif %}
+      {% endfor %}
+
+      <div class="photo-grid">
+        <div class="photo-tile">
+          {% if ticket['evidence_path'] %}
+            <img src="{{ ticket['evidence_path'] if ticket['evidence_path'].startswith('http') else url_for('static', filename=ticket['evidence_path']) }}" alt="Before Photo" />
+          {% else %}
+            <span>No Before Photo</span>
+          {% endif %}
+          <div class="photo-label">Before Photo</div>
+        </div>
+
+        <div class="photo-tile">
+          {% if ns.latest_proof %}
+            <img src="{{ ns.latest_proof if ns.latest_proof.startswith('http') else url_for('static', filename=ns.latest_proof) }}" alt="After Proof" />
+          {% else %}
+            <span>Awaiting Proof</span>
+          {% endif %}
+          <div class="photo-label">After Proof</div>
+        </div>
+      </div>
+
+    <!-- Audit Timeline Card -->
+    <div class="card">
+      <h2 class="section-title">Audit Timeline</h2>
+      <div class="timeline">
+        {% for h in history %}
+          <div class="timeline-item">
+            <div class="timeline-check">✓</div>
+            <div class="timeline-main">
+              {{ h['new_status'] }} by {{ h['changed_by_name'] }}
+              <span>• {{ h['changed_at'] }}</span>
+            </div>
+            {% if h['remarks'] %}
+              <div class="timeline-remark">{{ h['remarks'] }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if escalations %}
+        <div class="escalation-banner">
+          {% for esc in escalations %}
+            <div>▲ Escalated to Level {{ esc['to_level'] }} ({{ esc['escalated_to_role'] }}): {{ esc['reason'] }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Technician / Management Update & Proof Card -->
+    {% if user['role'] in ('Technician', 'Maintenance In-Charge', 'Admin') and ticket['status'] != 'Closed' %}
+      <div class="card">
+        <h2 class="section-title">Technician: Update &amp; Proof</h2>
+        <form method="POST" action="{{ url_for('update_ticket', complaint_id=ticket['complaint_id']) }}" enctype="multipart/form-data">
+          <select name="new_status" class="form-select">
+            <option value="In Progress" {% if ticket['status'] == 'In Progress' %}selected{% endif %}>Status: In Progress</option>
+            <option value="Resolved" {% if ticket['status'] == 'Pending Verification' %}selected{% endif %}>Status: Resolved (Send for Verification)</option>
+            <option value="Escalated">Status: Escalated</option>
+          </select>
+
+          <input
+            type="text"
+            name="remarks"
+            class="form-input"
+            placeholder="Repair notes (e.g., Replaced faulty HDMI cable)"
+          />
+
+          <label class="upload-dashed">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <span id="proofLabel">Upload Proof Photo (Optional)</span>
+            <input type="file" name="proof" accept="image/*" class="hidden-input" onchange="updateProofLabel(this)" />
+          </label>
+
+          <button type="submit" class="btn-pill">Save Update</button>
+        </form>
+      </div>
+    {% endif %}
+
+    <!-- Admin / In-Charge Reassignment Card -->
+    {% if user['role'] in ('Maintenance In-Charge', 'Admin') and ticket['status'] != 'Closed' %}
+      <div class="card">
+        <h2 class="section-title">Reassign Technician</h2>
+        <form method="POST" action="{{ url_for('reassign_ticket', complaint_id=ticket['complaint_id']) }}">
+          <select name="tech_id" class="form-select">
+            {% for t in technicians %}
+              <option value="{{ t['tech_id'] }}" {% if t['tech_id'] == ticket['assigned_tech_id'] %}selected{% endif %}>
+                {{ t['name'] }} ({{ t['specialty'] }} • Active: {{ t['active_workload'] }})
+              </option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn-pill btn-navy">Reassign Ticket</button>
+        </form>
+      </div>
+    {% endif %}
+
+    <!-- Student / Reporter Verification & 5-Star Rating Card -->
+    {% if user['user_id'] == ticket['reporter_id'] and ticket['status'] == 'Pending Verification' %}
+      <div class="card">
+        <h2 class="section-title">Student: Verify &amp; Rate</h2>
+        <form method="POST" action="{{ url_for('verify_ticket', complaint_id=ticket['complaint_id']) }}">
+          <input type="hidden" name="rating" id="ratingValue" value="5" />
+          <div class="star-row" id="starContainer">
+            {% for i in range(1, 6) %}
+              <button type="button" class="star-btn" data-rating="{{ i }}" onclick="setRating(this)">★</button>
+            {% endfor %}
+          </div>
+
+          <textarea
+            name="remarks"
+            class="form-input"
+            rows="2"
+            placeholder="Great service, fixed quickly! (Optional comment...)"
+          ></textarea>
+
+          <div class="verify-btn-grid">
+            <button type="submit" name="action" value="confirm" class="btn-pill">Verify &amp; Close</button>
+            <button type="submit" name="action" value="reopen" class="btn-reopen">Reopen</button>
+          </div>
+        </form>
+      </div>
+    {% endif %}
+
+    <!-- Completed Feedback Summary -->
+    {% if feedback %}
+      <div class="card">
+        <h2 class="section-title section-title-tight">Reporter Verification Rating</h2>
+        <div class="rating-display">
+          {% for i in range(feedback['rating']) %}★{% endfor %}
+        </div>
+        <p class="feedback-text">{{ feedback['comments'] or 'Verified and closed by reporter.' }}</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <script>
+    function setRating(btn) {
+      const val = parseInt(btn.dataset.rating, 10) || 5;
+      document.getElementById('ratingValue').value = val;
+      const stars = document.querySelectorAll('#starContainer .star-btn');
+      stars.forEach((star, idx) => {
+        star.classList.toggle('inactive', idx >= val);
+      });
+    }
+
+    function updateProofLabel(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('proofLabel').textContent = input.files[0].name;
+      }
+    }
+  </script>
+</body>
+</html>
