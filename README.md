@@ -22,11 +22,11 @@ A full-stack campus maintenance and grievance redressal web application built wi
 
 | Login & Quick Role Access | Student Reporting Portal |
 | :---: | :---: |
-| ![Login Screen](screenshots/login.png) | ![Student Dashboard](screenshots/student_dashboard.png) |
+| ![Login Screen](Screenshots/login.png) | ![Student Dashboard](Screenshots/student_dashboard.png) |
 
 | Technician Task Board | Admin SLA & Failure Analytics |
 | :---: | :---: |
-| ![Technician Board](screenshots/technician_board.png) | ![Admin Analytics](screenshots/admin_analytics.png) |
+| ![Technician Board](Screenshots/technician_board.png) | ![Admin Analytics](Screenshots/admin_analytics.png) |
 
 ---
 
