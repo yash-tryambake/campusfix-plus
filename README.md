@@ -8,13 +8,13 @@ A full-stack campus maintenance and grievance redressal web application built wi
 
 ## Key Features
 
-- **6 Role-Based Dashboards:** Dedicated interfaces for **Students**, **Faculty**, **Technicians**, **Maintenance In-Charge**, **Department Heads**, and **Admin/Principal**[cite: 13].
-- **QR-Free Structured Intake:** Users select **Building → Floor/Room → Equipment** across 7 maintenance categories (Electrical, Plumbing, IT/Lab, Civil/Furniture, Housekeeping, Network, Others) with cloud photo evidence[cite: 13].
-- **Duplicate Complaint Detection & Merging:** Checks active tickets by location, equipment, and text similarity to merge duplicate reports instead of creating redundant work orders[cite: 13].
-- **Workload-Aware Technician Routing:** Automatically assigns incoming complaints to the matching trade specialist with the lowest active task count[cite: 13].
-- **SLA Timers & 4-Level Auto-Escalation:** Enforces priority-based deadlines (**4h High**, **24h Medium**, **72h Low**) and escalates overdue tickets automatically from Technician → Maintenance In-Charge → Department Head → Principal[cite: 13].
-- **Closed-Loop Verification:** Resolved tickets stay in *Pending Verification* until the original reporter confirms the repair with a 1–5 star rating (or reopens the ticket)[cite: 13].
-- **Preventive Maintenance Analytics:** Tracks SLA compliance, technician performance, and repeat equipment failures from historical repair logs[cite: 13].
+- **6 Role-Based Dashboards:** Dedicated interfaces for **Students**, **Faculty**, **Technicians**, **Maintenance In-Charge**, **Department Heads**, and **Admin/Principal**.
+- **QR-Free Structured Intake:** Users select **Building → Floor/Room → Equipment** across 7 maintenance categories (Electrical, Plumbing, IT/Lab, Civil/Furniture, Housekeeping, Network, Others) with cloud photo evidence.
+- **Duplicate Complaint Detection & Merging:** Checks active tickets by location, equipment, and text similarity to merge duplicate reports instead of creating redundant work orders.
+- **Workload-Aware Technician Routing:** Automatically assigns incoming complaints to the matching trade specialist with the lowest active task count.
+- **SLA Timers & 4-Level Auto-Escalation:** Enforces priority-based deadlines (**4h High**, **24h Medium**, **72h Low**) and escalates overdue tickets automatically from Technician → Maintenance In-Charge → Department Head → Principal.
+- **Closed-Loop Verification:** Resolved tickets stay in *Pending Verification* until the original reporter confirms the repair with a 1–5 star rating (or reopens the ticket).
+- **Preventive Maintenance Analytics:** Tracks SLA compliance, technician performance, and repeat equipment failures from historical repair logs.
 
 ---
 
